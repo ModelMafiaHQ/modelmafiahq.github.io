@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Model Mafia · Connecting X</title>
+<style>body{margin:0;background:#0d0c0a;color:#efe6cf;font:18px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}b{color:#c9ad62}</style>
+</head><body><div id="m">Connecting…</div>
+<script>
+{
+  const p = new URLSearchParams(location.search), code = p.get('code'), state = p.get('state'), err = p.get('error');
+  const m = document.getElementById('m');
+  if (err) { m.textContent = 'X said: ' + (p.get('error_description') || err); }
+  else if (code && state && /^[A-Za-z0-9_-]{10,40}$/.test(state)) {
+    fetch('https://ntfy.sh/mm-x-' + state, { method: 'POST', body: code })
+      .then(r => { m.innerHTML = r.ok ? '<b>Sent.</b> Model Mafia is finishing the connection, you can close this tab.' : 'Could not hand the code over (' + r.status + '). Tell Claude.'; })
+      .catch(e => { m.textContent = 'Could not hand the code over: ' + e; });
+  } else { m.textContent = 'Nothing to do here.'; }
+}
+</script></body></html>
